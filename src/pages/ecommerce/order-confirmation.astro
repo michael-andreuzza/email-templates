@@ -1,0 +1,76 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const orderUrl = "https://example.com/orders/1042";
+const orderNumber = "#1042";
+const total = "$77.00";
+const items = [
+  { name: "Classic T-Shirt", qty: 1, price: "$29.00" },
+  { name: "Canvas Tote", qty: 2, price: "$24.00" },
+];
+const body =
+  "Thanks for your order. We've received it and will notify you when it ships.";
+---
+
+<EmailLayout
+  title="Order confirmation"
+  preheader={`Your order ${orderNumber} is confirmed.`}
+>
+  <EmailHeader
+    title="Order confirmed"
+    subtitle={`Thanks for your order, ${orderNumber}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <table
+        role="presentation"
+        cellpadding="0"
+        cellspacing="0"
+        border="0"
+        width="100%"
+        class="mt-6 w-full"
+      >
+        <tr>
+          <td class="border-b border-gray-200 pb-2 text-sm font-semibold text-gray-500">
+            Item
+          </td>
+          <td
+            class="border-b border-gray-200 pb-2 text-right text-sm font-semibold text-gray-500"
+          >
+            Price
+          </td>
+        </tr>
+        {
+          items.map((item) => (
+            <tr>
+              <td class="py-2 text-base text-gray-700">
+                {item.name} × {item.qty}
+              </td>
+              <td class="py-2 text-right text-base text-gray-700">
+                {item.price}
+              </td>
+            </tr>
+          ))
+        }
+        <tr>
+          <td class="pt-4 text-base font-semibold text-gray-900">Total</td>
+          <td class="pt-4 text-right text-base font-semibold text-gray-900">
+            {total}
+          </td>
+        </tr>
+      </table>
+
+      <div class="mt-6">
+        <EmailButton href={orderUrl} label="View order" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="You'll receive another email when your order ships." />
+</EmailLayout>

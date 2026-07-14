@@ -1,0 +1,40 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const securityUrl = "https://example.com/settings/security";
+const device = "Chrome on macOS";
+const location = "Helsinki, Finland";
+const time = "Jul 14, 2026 at 3:35 PM";
+const details = `<strong>Device:</strong> ${device}<br /><strong>Location:</strong> ${location}<br /><strong>Time:</strong> ${time}`;
+---
+
+<EmailLayout
+  title="New login alert"
+  preheader="A new sign-in was detected on your account."
+>
+  <EmailHeader
+    title="New sign-in detected"
+    subtitle="We noticed a new login to your account."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">
+        A new sign-in to your account was detected:
+      </p>
+
+      <p class="m-0 mt-4 text-base leading-relaxed text-gray-700" set:html={details} />
+
+      <div class="mt-6">
+        <EmailButton href={securityUrl} label="Secure my account" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter
+    note="If this was you, you can ignore this email. If not, change your password right away."
+  />
+</EmailLayout>

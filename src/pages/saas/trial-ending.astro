@@ -1,0 +1,35 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const upgradeUrl = "https://example.com/upgrade";
+const daysLeft = 3;
+const trialEndDate = "Jul 17, 2026";
+const body = `Your trial ends on ${trialEndDate}. Upgrade now to keep access to your projects, data, and all Pro features.`;
+---
+
+<EmailLayout
+  title="Trial ending soon"
+  preheader={`Your free trial ends in ${daysLeft} days.`}
+>
+  <EmailHeader
+    title="Your trial ends soon"
+    subtitle={`You have ${daysLeft} days left on your free trial.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={upgradeUrl} label="Upgrade now" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter
+    note="If you don't upgrade, your account will be downgraded when the trial ends."
+  />
+</EmailLayout>

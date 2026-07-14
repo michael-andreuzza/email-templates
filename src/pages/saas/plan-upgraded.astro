@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const dashboardUrl = "https://example.com/dashboard";
+const plan = "Pro";
+const price = "$29/month";
+const body = `Your account has been upgraded to <strong>${plan}</strong> at <strong>${price}</strong>. You now have access to all Pro features.`;
+---
+
+<EmailLayout
+  title="Plan upgraded"
+  preheader={`You're now on the ${plan} plan.`}
+>
+  <EmailHeader
+    title="Plan upgraded"
+    subtitle={`Welcome to the ${plan} plan.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={dashboardUrl} label="Go to dashboard" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Your next invoice will reflect your new plan." />
+</EmailLayout>

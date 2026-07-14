@@ -1,0 +1,30 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const supportUrl = "https://example.com/support";
+const body =
+  "Your account and all associated data have been permanently deleted as requested. We're sorry to see you go.";
+const followUp = `If you deleted your account by mistake, contact us within 30 days at <a href="${supportUrl}" class="text-orange-600 no-underline">support@example.com</a>.`;
+---
+
+<EmailLayout
+  title="Account deleted"
+  preheader="Your account has been permanently deleted."
+>
+  <EmailHeader
+    title="Account deleted"
+    subtitle="Your account and data have been permanently removed."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <p class="m-0 mt-4 text-base leading-relaxed text-gray-700" set:html={followUp} />
+    </td>
+  </tr>
+
+  <EmailFooter note="This action is irreversible. All personal data has been removed from our systems." />
+</EmailLayout>

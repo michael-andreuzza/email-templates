@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const supportUrl = "https://example.com/support";
+const workspace = "Acme Corp";
+const admin = "Sarah";
+const body = `<strong>${admin}</strong> removed you from <strong>${workspace}</strong>. You no longer have access to this workspace or its shared projects.`;
+---
+
+<EmailLayout
+  title="Removed from team"
+  preheader={`You've been removed from ${workspace}.`}
+>
+  <EmailHeader
+    title="Removed from team"
+    subtitle={`You've been removed from ${workspace}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={supportUrl} label="Contact support" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you think this was a mistake, reach out to your team admin or contact support." />
+</EmailLayout>

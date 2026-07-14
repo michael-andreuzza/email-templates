@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const signInUrl = "https://example.com/magic-link";
+const expiresIn = "15 minutes";
+const body = `Click the button below to sign in to your account. This link expires in ${expiresIn}.`;
+---
+
+<EmailLayout
+  title="Sign in link"
+  preheader="Use this link to sign in to your account."
+>
+  <EmailHeader
+    title="Your sign-in link"
+    subtitle="Click below to sign in — no password needed."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={signInUrl} label="Sign in" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you didn't request this link, you can safely ignore this email." />
+</EmailLayout>

@@ -1,0 +1,35 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const issueUrl = "https://example.com/newsletter/issue-42";
+const issueTitle = "Why design systems fail (and how to fix them)";
+const issueDate = "Jul 14, 2026";
+const excerpt =
+  "Most design systems die in the documentation phase. Here's what separates the ones that ship from the ones that gather dust.";
+const body = `<strong>${issueTitle}</strong><br /><br />${excerpt}`;
+---
+
+<EmailLayout
+  title="Newsletter issue"
+  preheader={issueTitle}
+>
+  <EmailHeader
+    title={issueTitle}
+    subtitle={`Issue · ${issueDate}`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={issueUrl} label="Read full article" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="You're receiving this because you subscribed to our newsletter." />
+</EmailLayout>

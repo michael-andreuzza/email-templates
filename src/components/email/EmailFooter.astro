@@ -1,0 +1,40 @@
+---
+interface Props {
+  company?: string;
+  address?: string;
+  unsubscribeUrl?: string;
+  note?: string;
+}
+
+const {
+  company = "Your Company",
+  address = "123 Example Street, City, Country",
+  unsubscribeUrl = "#",
+  note,
+} = Astro.props;
+---
+
+<tr>
+  <td class="border-t border-gray-200 px-8 py-6">
+    {
+      note && (
+        <p class="m-0 text-sm leading-relaxed text-gray-500">{note}</p>
+      )
+    }
+    <p
+      class:list={[
+        "m-0 text-sm leading-relaxed text-gray-500",
+        note && "mt-6",
+      ]}
+    >
+      &copy; {new Date().getFullYear()}{" "}
+      {company}. All rights reserved.
+    </p>
+    <p class="m-0 mt-2 text-sm leading-relaxed text-gray-500">{address}</p>
+    <p class="m-0 mt-3 text-sm leading-relaxed text-gray-500">
+      <a href={unsubscribeUrl} class="text-orange-600 no-underline"
+        >Unsubscribe</a
+      >
+    </p>
+  </td>
+</tr>

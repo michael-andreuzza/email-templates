@@ -1,0 +1,38 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const ticketUrl = "https://example.com/tickets/evt-8821";
+const eventName = "Design Systems Conference";
+const eventDate = "Aug 22, 2026";
+const eventTime = "9:00 AM";
+const venue = "Helsinki Convention Center";
+const body = `You're all set for <strong>${eventName}</strong>. Your ticket is confirmed — see you there.`;
+const details = `<strong>Date:</strong> ${eventDate}<br /><strong>Time:</strong> ${eventTime}<br /><strong>Venue:</strong> ${venue}`;
+---
+
+<EmailLayout
+  title="Ticket confirmation"
+  preheader={`Your ticket for ${eventName} is confirmed.`}
+>
+  <EmailHeader
+    title="You're going!"
+    subtitle={`Your ticket for ${eventName} is confirmed.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <p class="m-0 mt-4 text-base leading-relaxed text-gray-700" set:html={details} />
+
+      <div class="mt-6">
+        <EmailButton href={ticketUrl} label="View ticket" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Bring this confirmation email or your ticket QR code to check in." />
+</EmailLayout>

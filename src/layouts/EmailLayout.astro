@@ -1,0 +1,54 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  preheader?: string;
+}
+
+const { title, preheader } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{title}</title>
+  </head>
+  <body class="m-0 bg-gray-100 p-0 font-sans text-gray-900 antialiased">
+    {
+      preheader && (
+        <div
+          style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;"
+        >
+          {preheader}
+        </div>
+      )
+    }
+    <table
+      role="presentation"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      width="100%"
+      class="w-full bg-gray-100"
+    >
+      <tr>
+        <td align="center" class="px-4 py-8">
+          <table
+            role="presentation"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            width="600"
+            class="w-full max-w-[600px] overflow-hidden rounded-lg bg-white"
+          >
+            <slot />
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

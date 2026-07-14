@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const downloadUrl = "https://example.com/exports/data-8821";
+const expiresIn = "7 days";
+const body = `Your personal data export is ready. Download it using the link below. This link expires in ${expiresIn}.`;
+---
+
+<EmailLayout
+  title="Data export ready"
+  preheader="Your personal data export is ready to download."
+>
+  <EmailHeader
+    title="Your data export is ready"
+    subtitle="Download your personal data before the link expires."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={downloadUrl} label="Download data" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="This export contains all personal data we hold about you, as required by GDPR." />
+</EmailLayout>

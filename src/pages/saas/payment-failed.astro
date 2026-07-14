@@ -1,0 +1,34 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const billingUrl = "https://example.com/billing";
+const retryDate = "Jul 17, 2026";
+const body = `Your latest payment didn't go through. Update your payment method to keep your account active. We'll automatically retry on ${retryDate}.`;
+---
+
+<EmailLayout
+  title="Payment failed"
+  preheader="We couldn't process your latest payment."
+>
+  <EmailHeader
+    title="Payment failed"
+    subtitle="We couldn't process your latest payment."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={billingUrl} label="Update payment method" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter
+    note="If you've already updated your payment details, you can ignore this email."
+  />
+</EmailLayout>

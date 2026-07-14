@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const downloadUrl = "https://example.com/exports/abc123";
+const fileName = "report-july-2026.csv";
+const expiresIn = "24 hours";
+const body = `Your export <strong>${fileName}</strong> is ready. Click below to download it. This link expires in ${expiresIn}.`;
+---
+
+<EmailLayout
+  title="Export ready"
+  preheader="Your export is ready to download."
+>
+  <EmailHeader
+    title="Your export is ready"
+    subtitle="Download your file before the link expires."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={downloadUrl} label="Download file" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you didn't request this export, contact support immediately." />
+</EmailLayout>

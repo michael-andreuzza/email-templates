@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const termsUrl = "https://example.com/legal/terms";
+const effectiveDate = "Aug 1, 2026";
+const body = `We've updated our Terms of Service, effective ${effectiveDate}. Please review the changes at your earliest convenience.`;
+---
+
+<EmailLayout
+  title="Terms updated"
+  preheader="We've updated our Terms of Service."
+>
+  <EmailHeader
+    title="Terms of Service updated"
+    subtitle={`Effective ${effectiveDate}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={termsUrl} label="Review terms" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Continued use of our service after the effective date constitutes acceptance of the updated terms." />
+</EmailLayout>

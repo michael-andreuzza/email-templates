@@ -1,0 +1,34 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const invoiceUrl = "https://example.com/billing/invoice/123";
+const plan = "Pro";
+const amount = "$29.00";
+const date = "Jul 14, 2026";
+const body = `We received your payment of <strong>${amount}</strong> for the <strong>${plan}</strong> plan on ${date}.`;
+---
+
+<EmailLayout
+  title="Payment receipt"
+  preheader={`Your payment of ${amount} was received.`}
+>
+  <EmailHeader
+    title="Payment received"
+    subtitle="Thanks for your payment. Here's your receipt."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={invoiceUrl} label="View invoice" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="This receipt is for your records. No further action is required." />
+</EmailLayout>

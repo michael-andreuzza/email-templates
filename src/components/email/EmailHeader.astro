@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  logoSrc?: string;
+  logoAlt?: string;
+  logoWidth?: number;
+  logoHeight?: number;
+  logoHref?: string;
+}
+
+const {
+  title,
+  subtitle,
+  logoSrc = "https://lexingtonthemes.com/images/favicons/android-chrome-512x512.png",
+  logoAlt = "Lexington Themes",
+  logoWidth = 48,
+  logoHeight = 48,
+  logoHref = "https://lexingtonthemes.com/",
+} = Astro.props;
+---
+
+<tr>
+  <td class="border-b border-gray-200 px-8 py-6">
+    <a
+      href={logoHref}
+      target="_blank"
+      class="inline-block no-underline"
+      style="display:inline-block;text-decoration:none;border:0;"
+    >
+      <img
+        src={logoSrc}
+        alt={logoAlt}
+        width={logoWidth}
+        height={logoHeight}
+        class="rounded-lg"
+        style={`display:block;border:0;border-radius:8px;width:${logoWidth}px;height:${logoHeight}px;`}
+      />
+    </a>
+    <h1
+      class="m-0 mt-16 text-3xl font-semibold leading-tight text-gray-900 tracking-tight"
+    >
+      {title}
+    </h1>
+    {
+      subtitle && (
+        <p class="m-0 mt-2 text-base leading-relaxed text-gray-600">
+          {subtitle}
+        </p>
+      )
+    }
+  </td>
+</tr>

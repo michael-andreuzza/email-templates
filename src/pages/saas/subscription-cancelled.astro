@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const resubscribeUrl = "https://example.com/billing";
+const accessUntil = "Aug 14, 2026";
+const body = `Your subscription has been cancelled. You'll keep access until ${accessUntil}. Changed your mind? You can resubscribe anytime.`;
+---
+
+<EmailLayout
+  title="Subscription cancelled"
+  preheader="Your subscription has been cancelled."
+>
+  <EmailHeader
+    title="Subscription cancelled"
+    subtitle="We're sorry to see you go."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={resubscribeUrl} label="Resubscribe" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you didn't cancel your subscription, contact support immediately." />
+</EmailLayout>

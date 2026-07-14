@@ -1,0 +1,221 @@
+---
+import "@/styles/global.css";
+
+const tabs = [
+  {
+    id: "saas",
+    label: "SaaS",
+    collections: [
+      {
+        name: "Auth & account",
+        templates: [
+          { title: "Welcome", href: "/saas/welcome", description: "Onboarding email for new users." },
+          { title: "Email verification", href: "/saas/email-verification", description: "Confirm email address to activate account." },
+          { title: "Password reset", href: "/saas/password-reset", description: "Secure link to reset a forgotten password." },
+          { title: "Magic link", href: "/saas/magic-link", description: "Passwordless sign-in link." },
+          { title: "Password changed", href: "/saas/password-changed", description: "Confirmation after a password update." },
+          { title: "New login alert", href: "/saas/new-login-alert", description: "Security alert for a new sign-in." },
+        ],
+      },
+      {
+        name: "Billing",
+        templates: [
+          { title: "Payment receipt", href: "/saas/payment-receipt", description: "Confirmation after a successful payment." },
+          { title: "Payment failed", href: "/saas/payment-failed", description: "Alert when a payment couldn't be processed." },
+          { title: "Trial ending", href: "/saas/trial-ending", description: "Reminder before a free trial expires." },
+          { title: "Subscription cancelled", href: "/saas/subscription-cancelled", description: "Confirmation when a subscription is cancelled." },
+          { title: "Plan upgraded", href: "/saas/plan-upgraded", description: "Confirmation after upgrading to a higher plan." },
+        ],
+      },
+      {
+        name: "Team",
+        templates: [
+          { title: "Team invite", href: "/saas/team-invite", description: "Invite a user to join a workspace." },
+          { title: "Invite accepted", href: "/saas/invite-accepted", description: "Notify the inviter when someone joins." },
+          { title: "Removed from team", href: "/saas/removed-from-team", description: "Notify a user they've been removed." },
+        ],
+      },
+      {
+        name: "Product",
+        templates: [
+          { title: "Export ready", href: "/saas/export-ready", description: "Download link when an export is complete." },
+          { title: "Usage limit warning", href: "/saas/usage-limit-warning", description: "Alert when approaching a usage quota." },
+          { title: "Account suspended", href: "/saas/account-suspended", description: "Notify when account access is restricted." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "ecommerce",
+    label: "Ecommerce",
+    collections: [
+      {
+        name: "Orders & returns",
+        templates: [
+          { title: "Order confirmation", href: "/ecommerce/order-confirmation", description: "Confirmation with order summary." },
+          { title: "Shipping notification", href: "/ecommerce/shipping-notification", description: "Tracking info when an order ships." },
+          { title: "Delivered", href: "/ecommerce/delivered", description: "Notification when a package arrives." },
+          { title: "Refund processed", href: "/ecommerce/refund-processed", description: "Confirmation when a refund is issued." },
+          { title: "Return request received", href: "/ecommerce/return-request-received", description: "Acknowledgment of a return request." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "events",
+    label: "Events",
+    collections: [
+      {
+        name: "Tickets & RSVPs",
+        templates: [
+          { title: "Ticket confirmation", href: "/events/ticket-confirmation", description: "Confirmation after purchasing a ticket." },
+          { title: "Event reminder", href: "/events/event-reminder", description: "Reminder 24 hours before an event." },
+          { title: "Event cancelled", href: "/events/event-cancelled", description: "Notification when an event is cancelled." },
+          { title: "RSVP confirmation", href: "/events/rsvp-confirmation", description: "Confirmation after RSVPing to an event." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "newsletter",
+    label: "Newsletter",
+    collections: [
+      {
+        name: "Subscriptions",
+        templates: [
+          { title: "Subscriber welcome", href: "/newsletter/subscriber-welcome", description: "Welcome email for new subscribers." },
+          { title: "Newsletter issue", href: "/newsletter/newsletter-issue", description: "Individual newsletter edition." },
+          { title: "Unsubscribe confirmation", href: "/newsletter/unsubscribe-confirmation", description: "Confirmation after unsubscribing." },
+          { title: "Paid subscription welcome", href: "/newsletter/paid-subscription-welcome", description: "Welcome for premium subscribers." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "legal",
+    label: "Legal",
+    collections: [
+      {
+        name: "Compliance",
+        templates: [
+          { title: "Terms updated", href: "/legal/terms-updated", description: "Notification of Terms of Service changes." },
+          { title: "Privacy updated", href: "/legal/privacy-updated", description: "Notification of Privacy Policy changes." },
+          { title: "Data export ready", href: "/legal/data-export-ready", description: "GDPR data export download link." },
+          { title: "Account deletion confirmed", href: "/legal/account-deletion-confirmed", description: "Confirmation of permanent account deletion." },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email templates</title>
+  </head>
+  <body class="min-h-svh bg-gray-200 font-sans text-gray-900 antialiased">
+    <main class="mx-auto max-w-2xl px-4 py-16">
+      <header>
+        <h1 class="text-3xl font-semibold tracking-tight">Email templates</h1>
+        <p class="mt-3 text-sm leading-relaxed text-gray-600">
+          Preview each template below. Built HTML is exported to{" "}
+          <code class="rounded bg-gray-100 px-1.5 py-0.5 text-orange-700"
+            >dist/</code
+          >{" "}
+          for your Elixir mailer.
+        </p>
+      </header>
+
+      <nav class="mt-10 flex flex-wrap gap-2" role="tablist">
+        {
+          tabs.map((tab, index) => (
+            <button
+              type="button"
+              role="tab"
+              data-tab={tab.id}
+              aria-selected={index === 0 ? "true" : "false"}
+              class="tab-btn rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-600 transition hover:border-orange-400 hover:text-orange-700 data-[active=true]:border-orange-500 data-[active=true]:bg-orange-50 data-[active=true]:text-orange-700"
+              data-active={index === 0 ? "true" : "false"}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </nav>
+
+      {
+        tabs.map((tab, index) => (
+          <div
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            data-panel={tab.id}
+            class="tab-panel mt-8 data-[active=false]:hidden"
+            data-active={index === 0 ? "true" : "false"}
+          >
+            {
+              tab.collections.map((collection) => (
+                <section class="mt-8 first:mt-0">
+                  <h2 class="text-sm font-semibold text-gray-500">
+                    {collection.name}
+                  </h2>
+                  <ul class="mt-4 space-y-3">
+                    {collection.templates.map((template) => (
+                      <li>
+                        <a
+                          href={template.href}
+                          class="group block rounded-xl border border-gray-300 bg-white px-5 py-4 no-underline shadow-sm transition hover:border-orange-400 hover:shadow-md"
+                        >
+                          <span class="font-medium text-gray-900 group-hover:text-orange-700">
+                            {template.title}
+                          </span>
+                          <span class="mt-1 block text-sm text-gray-600">
+                            {template.description}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))
+            }
+          </div>
+        ))
+      }
+    </main>
+
+    <script>
+      const buttons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".tab-panel");
+      const tabIds = Array.from(buttons).map((btn) => btn.dataset.tab);
+
+      function activateTab(id) {
+        const activeId = tabIds.includes(id) ? id : tabIds[0];
+
+        buttons.forEach((btn) => {
+          const isActive = btn.dataset.tab === activeId;
+          btn.dataset.active = String(isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+
+        panels.forEach((panel) => {
+          const isActive = panel.dataset.panel === activeId;
+          panel.dataset.active = String(isActive);
+        });
+
+        history.replaceState(null, "", `#${activeId}`);
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => activateTab(btn.dataset.tab!));
+      });
+
+      activateTab(location.hash.replace("#", "") || tabIds[0]);
+      window.addEventListener("hashchange", () => {
+        activateTab(location.hash.replace("#", ""));
+      });
+    </script>
+  </body>
+</html>

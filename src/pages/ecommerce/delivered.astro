@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const orderUrl = "https://example.com/orders/1042";
+const orderNumber = "#1042";
+const body = `Your order ${orderNumber} was delivered. We hope you love it. If anything isn't right, let us know.`;
+---
+
+<EmailLayout
+  title="Order delivered"
+  preheader={`Your order ${orderNumber} has been delivered.`}
+>
+  <EmailHeader
+    title="Order delivered"
+    subtitle={`Your package from order ${orderNumber} has arrived.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={orderUrl} label="View order" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Need to return something? Start a return from your order page." />
+</EmailLayout>

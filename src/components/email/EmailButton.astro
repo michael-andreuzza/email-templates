@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td class="rounded-md bg-orange-600 px-4 py-2">
+      <a
+        href={href}
+        class="text-base font-semibold text-white no-underline"
+        target="_blank"
+      >
+        {label}
+      </a>
+    </td>
+  </tr>
+</table>

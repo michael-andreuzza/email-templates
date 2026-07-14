@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const returnUrl = "https://example.com/returns/R-2048";
+const returnNumber = "R-2048";
+const orderNumber = "#1042";
+const body = `We've received your return request <strong>${returnNumber}</strong> for order ${orderNumber}. We'll email you once your return label is ready.`;
+---
+
+<EmailLayout
+  title="Return request received"
+  preheader={`Your return request ${returnNumber} has been received.`}
+>
+  <EmailHeader
+    title="Return request received"
+    subtitle={`We're processing your return for order ${orderNumber}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={returnUrl} label="View return" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Please ship your items within 14 days to complete the return." />
+</EmailLayout>

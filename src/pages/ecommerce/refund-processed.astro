@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const orderUrl = "https://example.com/orders/1042";
+const orderNumber = "#1042";
+const amount = "$29.00";
+const body = `We've processed your refund of <strong>${amount}</strong> for order ${orderNumber}. It may take 5–10 business days to appear on your statement.`;
+---
+
+<EmailLayout
+  title="Refund processed"
+  preheader={`Your refund of ${amount} has been processed.`}
+>
+  <EmailHeader
+    title="Refund processed"
+    subtitle={`Your refund for order ${orderNumber} is on its way.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={orderUrl} label="View order" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you don't see the refund after 10 business days, contact your bank or reach out to us." />
+</EmailLayout>

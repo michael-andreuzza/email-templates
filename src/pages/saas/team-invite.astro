@@ -1,0 +1,34 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const inviteUrl = "https://example.com/invite/abc123";
+const inviter = "Sarah";
+const workspace = "Acme Corp";
+const body =
+  "Accept the invite to collaborate with your team on shared projects and workspaces.";
+---
+
+<EmailLayout
+  title="Team invite"
+  preheader={`${inviter} invited you to join ${workspace}.`}
+>
+  <EmailHeader
+    title="You've been invited"
+    subtitle={`${inviter} invited you to join ${workspace}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={inviteUrl} label="Accept invite" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you weren't expecting this invite, you can safely ignore this email." />
+</EmailLayout>

@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const supportUrl = "https://example.com/support";
+const eventName = "Design Systems Conference";
+const originalDate = "Aug 22, 2026";
+const body = `We're sorry to let you know that <strong>${eventName}</strong>, originally scheduled for ${originalDate}, has been cancelled. A full refund will be issued to your original payment method.`;
+---
+
+<EmailLayout
+  title="Event cancelled"
+  preheader={`${eventName} has been cancelled.`}
+>
+  <EmailHeader
+    title="Event cancelled"
+    subtitle={`${eventName} will no longer take place.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={supportUrl} label="Contact support" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Refunds are processed automatically and may take 5–10 business days to appear." />
+</EmailLayout>

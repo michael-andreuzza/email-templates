@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const teamUrl = "https://example.com/team";
+const member = "Alex";
+const workspace = "Acme Corp";
+const body = `<strong>${member}</strong> accepted your invite and joined <strong>${workspace}</strong>. They now have access to your shared workspace.`;
+---
+
+<EmailLayout
+  title="Invite accepted"
+  preheader={`${member} joined ${workspace}.`}
+>
+  <EmailHeader
+    title="Invite accepted"
+    subtitle={`${member} joined your team.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={teamUrl} label="View team" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="You can manage team members and permissions from your team settings." />
+</EmailLayout>

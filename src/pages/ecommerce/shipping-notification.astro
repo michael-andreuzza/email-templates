@@ -1,0 +1,37 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const trackingUrl = "https://example.com/orders/1042/tracking";
+const orderNumber = "#1042";
+const carrier = "DHL";
+const trackingNumber = "JD014600003000000000";
+const body = `Your order ${orderNumber} is on its way via ${carrier}. Track your package using the link below.`;
+const details = `<strong>Carrier:</strong> ${carrier}<br /><strong>Tracking:</strong> ${trackingNumber}`;
+---
+
+<EmailLayout
+  title="Order shipped"
+  preheader={`Your order ${orderNumber} has shipped.`}
+>
+  <EmailHeader
+    title="Your order has shipped"
+    subtitle={`Order ${orderNumber} is on its way.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <p class="m-0 mt-4 text-base leading-relaxed text-gray-700" set:html={details} />
+
+      <div class="mt-6">
+        <EmailButton href={trackingUrl} label="Track package" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Tracking may take a few hours to update after shipping." />
+</EmailLayout>

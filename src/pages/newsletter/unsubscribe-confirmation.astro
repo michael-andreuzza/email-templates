@@ -1,0 +1,26 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const newsletterName = "The Weekly Brief";
+const body = `You've been unsubscribed from <strong>${newsletterName}</strong>. You won't receive any more emails from us.`;
+---
+
+<EmailLayout
+  title="Unsubscribed"
+  preheader={`You've been unsubscribed from ${newsletterName}.`}
+>
+  <EmailHeader
+    title="You've been unsubscribed"
+    subtitle={`You won't receive ${newsletterName} anymore.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+    </td>
+  </tr>
+
+  <EmailFooter note="Changed your mind? You can resubscribe anytime from our website." />
+</EmailLayout>

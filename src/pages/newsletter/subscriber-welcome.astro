@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const archiveUrl = "https://example.com/newsletter";
+const newsletterName = "The Weekly Brief";
+const body = `Thanks for subscribing to <strong>${newsletterName}</strong>. You'll receive our latest posts directly in your inbox.`;
+---
+
+<EmailLayout
+  title="Welcome subscriber"
+  preheader={`Welcome to ${newsletterName}.`}
+>
+  <EmailHeader
+    title="Welcome aboard"
+    subtitle={`You're subscribed to ${newsletterName}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={archiveUrl} label="Read past issues" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="You can unsubscribe at any time using the link at the bottom of any email." />
+</EmailLayout>

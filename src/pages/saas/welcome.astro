@@ -1,0 +1,33 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const name = "Alex";
+const verifyUrl = "https://example.com/verify";
+const body =
+  "We're glad you're here. Click the button below to confirm your email address and finish setting up your account.";
+---
+
+<EmailLayout
+  title="Welcome email"
+  preheader={`Hi ${name}, welcome aboard — verify your account to get started.`}
+>
+  <EmailHeader
+    title={`Welcome, ${name}!`}
+    subtitle="Thanks for signing up. Verify your email to activate your account."
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={verifyUrl} label="Verify email" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="If you didn't create an account, you can safely ignore this email." />
+</EmailLayout>

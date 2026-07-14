@@ -1,0 +1,38 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const eventUrl = "https://example.com/events/design-systems-conf";
+const eventName = "Design Systems Conference";
+const eventDate = "Aug 22, 2026";
+const eventTime = "9:00 AM";
+const venue = "Helsinki Convention Center";
+const body = `Just a reminder — <strong>${eventName}</strong> is tomorrow. Here are the details:`;
+const details = `<strong>Date:</strong> ${eventDate}<br /><strong>Time:</strong> ${eventTime}<br /><strong>Venue:</strong> ${venue}`;
+---
+
+<EmailLayout
+  title="Event reminder"
+  preheader={`${eventName} is tomorrow.`}
+>
+  <EmailHeader
+    title="Event tomorrow"
+    subtitle={`${eventName} starts at ${eventTime}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <p class="m-0 mt-4 text-base leading-relaxed text-gray-700" set:html={details} />
+
+      <div class="mt-6">
+        <EmailButton href={eventUrl} label="View event details" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Can't make it? Update your RSVP from your ticket page." />
+</EmailLayout>

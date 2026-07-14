@@ -1,0 +1,32 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const privacyUrl = "https://example.com/legal/privacy";
+const effectiveDate = "Aug 1, 2026";
+const body = `We've updated our Privacy Policy, effective ${effectiveDate}. The changes explain how we collect, use, and protect your data.`;
+---
+
+<EmailLayout
+  title="Privacy policy updated"
+  preheader="We've updated our Privacy Policy."
+>
+  <EmailHeader
+    title="Privacy Policy updated"
+    subtitle={`Effective ${effectiveDate}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700">{body}</p>
+
+      <div class="mt-6">
+        <EmailButton href={privacyUrl} label="Review privacy policy" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="We encourage you to review the updated policy to understand how your data is handled." />
+</EmailLayout>

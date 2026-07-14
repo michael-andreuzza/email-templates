@@ -1,0 +1,35 @@
+---
+import EmailLayout from "@/layouts/EmailLayout.astro";
+import EmailHeader from "@/components/email/EmailHeader.astro";
+import EmailButton from "@/components/email/EmailButton.astro";
+import EmailFooter from "@/components/email/EmailFooter.astro";
+
+const eventUrl = "https://example.com/events/team-offsite";
+const eventName = "Team Offsite Dinner";
+const eventDate = "Sep 5, 2026";
+const eventTime = "7:00 PM";
+const guestCount = 2;
+const body = `Your RSVP for <strong>${eventName}</strong> on ${eventDate} at ${eventTime} is confirmed for ${guestCount} guests.`;
+---
+
+<EmailLayout
+  title="RSVP confirmation"
+  preheader={`Your RSVP for ${eventName} is confirmed.`}
+>
+  <EmailHeader
+    title="RSVP confirmed"
+    subtitle={`You're on the list for ${eventName}.`}
+  />
+
+  <tr>
+    <td class="px-8 py-6">
+      <p class="m-0 text-base leading-relaxed text-gray-700" set:html={body} />
+
+      <div class="mt-6">
+        <EmailButton href={eventUrl} label="View event" />
+      </div>
+    </td>
+  </tr>
+
+  <EmailFooter note="Need to change your RSVP? Update it from the event page." />
+</EmailLayout>
